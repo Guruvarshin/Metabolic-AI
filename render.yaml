@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: metabolic-ai-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: Metabolic AI
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: MONGODB_DB_NAME
+        value: calorie_tracker
+      - key: PINECONE_INDEX_NAME
+        value: nutrition-index
+      - key: PINECONE_INDEX_DIMENSION
+        value: "768"
+      - key: HF_LLM_MODEL
+        value: Qwen/Qwen2.5-3B-Instruct
+      - key: HF_LLM_FALLBACK_MODELS
+        value: Qwen/Qwen2.5-1.5B-Instruct,Qwen/Qwen2.5-7B-Instruct
+      - key: HF_EMBEDDING_MODEL
+        value: BAAI/bge-base-en-v1.5
+      - key: HF_PROVIDER
+        value: auto
+      - key: HF_TIMEOUT_SECONDS
+        value: "25"
+      - key: MONGODB_URI
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: HUGGINGFACE_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

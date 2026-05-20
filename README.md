@@ -10,7 +10,7 @@ Portfolio-ready agentic calorie tracking app built with Next.js, FastAPI, MongoD
 - Exercise logging with Qwen extraction, Pinecone retrieval, and AI-assisted burn estimates
 - MongoDB persistence for profiles, entries, summaries, rewards, AI traces, and AI nutrition cache
 - Recharts dashboard for intake, burn, deficit, weight, and rewards
-- Config-ready deployment for Vercel and Railway
+- Config-ready deployment for Vercel and Render
 
 ## Project Structure
 
@@ -72,14 +72,14 @@ Then open `http://localhost:3000`.
 
 ## Deployment
 
-### Railway Backend
+### Render Backend
 
-1. Create a Railway project from the GitHub repo.
-2. Set the backend service root directory to `backend`.
-3. Railway will use `backend/Dockerfile` and `backend/railway.toml`.
-4. Add all variables from `backend/.env.example`.
+1. Create a Render web service from the GitHub repo.
+2. Use Docker runtime.
+3. Set the backend service root directory to `backend`, or use the root `render.yaml` Blueprint.
+4. Render will use `backend/Dockerfile`.
 5. Set `ENVIRONMENT=production` and `DEBUG=false`.
-6. Deploy and confirm `https://your-railway-domain/health` returns a healthy response.
+6. Deploy and confirm `https://your-render-service.onrender.com/health` returns a healthy response.
 
 Important backend variables:
 
@@ -107,14 +107,14 @@ CORS_ORIGINS=https://your-vercel-domain.vercel.app,http://localhost:3000
 2. Set the project root directory to `frontend`.
 3. Use the default Next.js build command: `npm run build`.
 4. Add all variables from `frontend/.env.local.example`.
-5. Set `NEXT_PUBLIC_API_BASE_URL` to the Railway API URL ending in `/api`.
+5. Set `NEXT_PUBLIC_API_BASE_URL` to the Render API URL ending in `/api`.
 6. Add the Vercel domain to Firebase Authentication authorized domains.
-7. Add the Vercel domain to Railway `CORS_ORIGINS` and redeploy the backend.
+7. Add the Vercel domain to Render `CORS_ORIGINS` and redeploy the backend.
 
 Frontend variables:
 
 ```env
-NEXT_PUBLIC_API_BASE_URL=https://your-railway-domain.up.railway.app/api
+NEXT_PUBLIC_API_BASE_URL=https://your-render-service.onrender.com/api
 NEXT_PUBLIC_FIREBASE_API_KEY=
 NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
 NEXT_PUBLIC_FIREBASE_PROJECT_ID=
