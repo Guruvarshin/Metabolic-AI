@@ -1,0 +1,2 @@
+"""MongoDB document model contracts."""
+
