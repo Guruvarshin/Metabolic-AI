@@ -1,6 +1,6 @@
 # Metabolic AI
 
-Portfolio-ready agentic calorie tracking app built with Next.js, FastAPI, MongoDB Atlas, Firebase Auth, LangGraph, Pinecone, and Hugging Face.
+Agentic calorie tracking app built with Next.js, FastAPI, MongoDB Atlas, Firebase Auth, LangGraph, Pinecone, and Hugging Face.
 
 ## What It Does
 
